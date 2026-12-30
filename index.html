@@ -3181,16 +3181,16 @@
           y: Math.random() * cHeight,
           vx: (Math.random() - 0.5) * 0.35,
           vy: portalActive ? (-0.25 - Math.random() * 0.35) : (0.3 + Math.random() * 0.45),
-          size: typeRand > 0.42 ? (1.6 + Math.random() * 2.1) : (4.2 + Math.random() * 4.2),
+          size: typeRand > 2/3 ? (1.6 + Math.random() * 2.1) : (4.2 + Math.random() * 4.2),
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 0.025,
-          kind: typeRand > 0.42 ? 'gold' : (Math.random() > 0.45 ? 'rose' : 'marigold'),
+          kind: typeRand > 2/3 ? 'gold' : (Math.random() > 0.5 ? 'rose' : 'marigold'),
           alpha: 0.35 + Math.random() * 0.45,
           life: -1
         };
       }
 
-      for (let i = 0; i < 14; i++) particles.push(makeAmbientParticle());
+      for (let i = 0; i < 20; i++) particles.push(makeAmbientParticle());
 
       function spawnBurst(originX, originY, count) {
         const colors = ['gold', 'rose', 'marigold', 'lotus'];
