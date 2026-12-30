@@ -3286,9 +3286,13 @@
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
-            ctx.fillStyle = p.kind === 'marigold' ? '#E59B38' : (p.kind === 'lotus' ? '#E88DA1' : '#A62441');
+            ctx.fillStyle = p.kind === 'marigold' ? '#ffba8a' : (p.kind === 'lotus' ? '#E88DA1' : '#da6884');
             ctx.beginPath();
-            ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+            const r = p.size * (p.life < 0 ? 1.45 : 1);
+            ctx.scale(1, .72 + .27 * Math.sin(p.rot * 3));
+            ctx.moveTo(-r,0);
+            ctx.bezierCurveTo(-r,-r, .7*r,-.6*r, r,.12*r);
+            ctx.quadraticCurveTo(-.2*r,1.24*r,-r,0);
             ctx.fill();
             ctx.restore();
           }
